@@ -3,121 +3,250 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>社畜生活 隱私政策</title>
+<title>社畜生活 · 用班表算薪水和加班費</title>
+<meta name="description" content="社畜生活幫你用班表算今天賺多少、這個月賺多少和加班費,倍率照台灣勞基法。資料只存在你的手機。">
+<link rel="icon" href="icon.png">
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #ffffff;
-    --fg: #1c1c1e;
-    --muted: #6b6b70;
-    --card: #f5f5f7;
-    --accent: #0a84ff;
-    --mark: #fff3cd;
-    --mark-fg: #664d03;
-    --border: #e3e3e6;
+    --bg: #f4f6f9;
+    --fg: #1c2330;
+    --muted: #5a6473;
+    --card: #ffffff;
+    --navy-top: #1e4673;
+    --navy-bottom: #112a47;
+    --gold: #e6a020;
+    --gold-soft: #fbf1d8;
+    --gold-fg: #7a5410;
+    --border: #e4e7ec;
+    --shadow: 0 10px 30px rgba(17, 42, 71, .10);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #000000;
-      --fg: #f2f2f7;
-      --muted: #9a9aa0;
-      --card: #1c1c1e;
-      --accent: #409cff;
-      --mark: #4d3f00;
-      --mark-fg: #ffe69c;
-      --border: #2c2c2e;
+      --bg: #0c1118;
+      --fg: #e9edf3;
+      --muted: #9aa4b2;
+      --card: #141b25;
+      --navy-top: #1e4673;
+      --navy-bottom: #0a1a2e;
+      --gold: #f5b82e;
+      --gold-soft: #2a2208;
+      --gold-fg: #f5d98a;
+      --border: #222c3a;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
     }
   }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--fg);
-    font-family: -apple-system, "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
-    line-height: 1.7;
-    -webkit-text-size-adjust: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    line-height: 1.75;
   }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(160deg, var(--navy-top), var(--navy-bottom));
+    color: #fff;
+    text-align: center;
+    padding: 56px 20px 48px;
+  }
+  .hero img {
+    width: 104px; height: 104px;
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  }
+  .hero h1 {
+    font-size: 2rem;
+    margin: 18px 0 6px;
+    letter-spacing: .04em;
+    font-weight: 700;
+  }
+  .hero .tagline {
+    color: var(--gold);
+    font-size: 1.05rem;
+    margin: 0;
+    font-weight: 600;
+  }
+  .badges {
+    margin: 22px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .badge {
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .22);
+    color: #eef3f9;
+    font-size: .85rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
   main {
     max-width: 680px;
     margin: 0 auto;
-    padding: 32px 20px 64px;
+    padding: 8px 20px 64px;
   }
-  h1 { font-size: 1.8rem; margin: 0 0 4px; }
-  h2 { font-size: 1.2rem; margin: 36px 0 8px; }
-  .updated { color: var(--muted); font-size: 0.95rem; margin-top: 0; }
+  section { margin-top: 36px; }
+  h2 {
+    font-size: 1.25rem;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2::before {
+    content: "";
+    width: 6px; height: 22px;
+    background: var(--gold);
+    border-radius: 3px;
+    display: inline-block;
+  }
   p, li { font-size: 1rem; }
-  ul { padding-left: 1.2em; }
+  ul { padding-left: 1.25em; margin: 10px 0; }
   li { margin: 6px 0; }
-  a { color: var(--accent); }
-  .lead {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 18px;
-    margin: 20px 0;
-    font-weight: 600;
-  }
-  mark {
-    background: var(--mark);
-    color: var(--mark-fg);
-    padding: 1px 6px;
-    border-radius: 6px;
-    font-weight: 600;
-  }
+  a { color: var(--gold-fg); }
+  @media (prefers-color-scheme: dark) { a { color: var(--gold); } }
+
   .card {
     background: var(--card);
     border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .feature-grid li {
+    padding-left: 26px;
+    position: relative;
+  }
+  .feature-grid li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: .62em;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  @media (max-width: 480px) {
+    .feature-grid { grid-template-columns: 1fr; }
+  }
+
+  .contact-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #3a2a00;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    margin-top: 6px;
+  }
+
+  .note {
+    background: var(--gold-soft);
+    color: var(--gold-fg);
     border-radius: 12px;
-    padding: 4px 18px 14px;
-    margin: 16px 0;
+    padding: 14px 16px;
+    font-size: .95rem;
+    margin-top: 12px;
   }
+  .updated { color: var(--muted); font-size: .92rem; margin: 2px 0 0; }
+
   footer {
-    margin-top: 48px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
+    text-align: center;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: .88rem;
+    padding: 32px 20px 48px;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
   }
+  footer a { color: var(--muted); }
 </style>
 </head>
 <body>
-<main>
-  <h1>社畜生活 隱私政策</h1>
-  <p class="updated">更新日期:2026 年 12 月 16 日</p>
 
-  <p class="lead">社畜生活(以下稱「本 app」)不收集你的個人資料。</p>
-
-  <h2>資料存在你的裝置</h2>
-  <ul>
-    <li>你輸入的薪水、班表、請假和其他資料,都存在你自己的裝置上。</li>
-    <li>這些資料不會上傳到任何伺服器,作者也看不到。</li>
-    <li>備份由你自己選擇資料夾或 iCloud。備份檔存在你選的位置,不經過作者的伺服器。</li>
-    <li>本 app 沒有廣告,沒有第三方追蹤,也沒有分析工具。</li>
-  </ul>
-
-  <h2>打賞</h2>
-  <ul>
-    <li>打賞透過 Apple 的 App 內購買處理。</li>
-    <li>付款資料由 Apple 處理,本 app 收不到你的付款資訊。</li>
-  </ul>
-
-  <h2>聯絡方式</h2>
-  <p>如有隱私相關問題,請來信:<a href="mailto:shachikulifeapp@gmail.com">shachikulifeapp@gmail.com</a></p>
-
-  <h2>免責聲明</h2>
-  <div class="card">
-    <ul>
-      <li>本 app 的薪水和加班費計算只供參考。</li>
-      <li>實際金額以公司的薪資單和勞資協議為準。</li>
-      <li>勞健保、所得稅等項目,第一版需要你自己照薪資單填。</li>
-      <li>勞基法規定可能更新,請以主管機關的公告為準。</li>
-      <li>作者不對計算結果負責。</li>
-    </ul>
+<header class="hero">
+  <img src="icon.png" alt="社畜生活 圖示">
+  <h1>社畜生活</h1>
+  <p class="tagline">照班表算今天賺多少和加班費</p>
+  <div class="badges">
+    <span class="badge">免費</span>
+    <span class="badge">無廣告</span>
+    <span class="badge">資料只存在手機</span>
+    <span class="badge">照台灣勞基法</span>
   </div>
+</header>
 
-  <footer>
-    社畜生活 · 隱私政策
-  </footer>
+<main>
+
+  <section>
+    <h2>這個 app</h2>
+    <p>社畜生活幫你用班表算今天賺了多少、這個月賺了多少,還有加班費。倍率照台灣勞基法。「今天賺了」的金額隨時間跳動,上班的時候,你看得到現在賺到多少。</p>
+    <ul class="feature-grid">
+      <li>今天賺了多少,每秒更新</li>
+      <li>這個月到現在和整月預計</li>
+      <li>加班費分平日、休息日、例假日、國定假日</li>
+      <li>固定班別、輪班、循環排班</li>
+      <li>國定假日放假或照常上班</li>
+      <li>請假、特休和剩下的時數</li>
+      <li>薪資單:月薪、固定扣款、實領</li>
+      <li>每月和每季加班上限提醒</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>支援與聯絡</h2>
+    <div class="card">
+      <p>有問題、建議或找到錯誤,歡迎來信。我會儘快回覆。</p>
+      <a class="contact-btn" href="mailto:shachikulifeapp@gmail.com">寄信給我們</a>
+      <p class="updated" style="margin-top:14px">信箱:shachikulifeapp@gmail.com</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>隱私政策</h2>
+    <p class="updated">更新日期:2026 年 12 月 16 日</p>
+    <div class="card">
+      <p style="font-weight:600;margin-top:0">社畜生活不收集你的個人資料。</p>
+      <ul>
+        <li>你輸入的薪水、班表、請假和其他資料,都存在你自己的裝置上。</li>
+        <li>這些資料不會上傳到任何伺服器,作者也看不到。</li>
+        <li>備份由你自己選擇資料夾或 iCloud。備份檔存在你選的位置,不經過作者的伺服器。</li>
+        <li>本 app 沒有廣告,沒有第三方追蹤,也沒有分析工具。</li>
+      </ul>
+      <p style="font-weight:600;margin-bottom:4px">打賞</p>
+      <ul style="margin-top:4px">
+        <li>打賞透過 Apple 的 App 內購買處理。</li>
+        <li>付款資料由 Apple 處理,本 app 收不到你的付款資訊。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>免責聲明</h2>
+    <div class="note">
+      本 app 的薪水和加班費計算只供參考。實際金額以公司的薪資單和勞資協議為準。勞健保、所得稅等項目,第一版需要你自己照薪資單填。勞基法規定可能更新,請以主管機關的公告為準。作者不對計算結果負責。
+    </div>
+  </section>
+
 </main>
+
+<footer>
+  社畜生活 · 用班表算薪水和加班費<br>
+  有問題請來信 <a href="mailto:shachikulifeapp@gmail.com">shachikulifeapp@gmail.com</a>
+</footer>
+
 </body>
 </html>
